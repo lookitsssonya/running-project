@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -27,4 +28,6 @@ public interface WorkoutRepository extends JpaRepository<Workout, UUID> {
     List<Workout> findRecentByUserId(@Param("userId") UUID userId, Pageable pageable);
 
     long countByUserId(UUID userId);
+
+    Optional<Workout> findByUserIdAndExternalId(UUID userId, String externalId);
 }

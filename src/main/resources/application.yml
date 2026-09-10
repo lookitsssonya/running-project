@@ -30,9 +30,8 @@ jwt:
   expiration: 2592000000
 
 smashrun:
-  client-id: ${SMASHRUN_CLIENT_ID:}
-  client-secret: ${SMASHRUN_CLIENT_SECRET:}
   base-url: https://api.smashrun.com/v1
+  access-token: ${SMASHRUN_ACCESS_TOKEN:}
 
 ml:
   predictor-url: ${ML_PREDICTOR_URL:http://localhost:5000}
@@ -42,3 +41,5 @@ logging:
     com.runwise: DEBUG
     org.hibernate.SQL: DEBUG
     org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+    
