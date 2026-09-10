@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { predictionsApi, formatPace } from '../api/api';
+import { predictionsApi } from '../api/api';
 
 const PredictPage: React.FC = () => {
-  const navigate = useNavigate();
-
   const [distance, setDistance] = useState(10);
   const [heartrate, setHeartrate] = useState(150);
   const [elevation, setElevation] = useState(50);
@@ -39,58 +36,56 @@ const PredictPage: React.FC = () => {
   };
 
   return (
-    <div style={styles.container}>
-      <button onClick={() => navigate('/workouts')} style={styles.backBtn}>
-        ← Назад
-      </button>
+    <>
+      <div className="page-header">
+        <h1 className="page-title">🎯 Прогноз темпа</h1>
+        <p className="page-subtitle">
+          ML-модель предскажет ваш темп по параметрам тренировки
+        </p>
+      </div>
 
-      <h1 style={styles.title}>🎯 Прогноз темпа</h1>
-      <p style={styles.subtitle}>
-        ML-модель предскажет ваш темп на основе параметров тренировки
-      </p>
-
-      <div style={styles.form}>
-        <label style={styles.label}>
-          Дистанция (км)
+      <div className="card" style={{ maxWidth: 560 }}>
+        <div className="form-group">
+          <label className="form-label">Дистанция (км)</label>
           <input
             type="number"
+            className="input"
             value={distance}
             onChange={(e) => setDistance(parseFloat(e.target.value))}
             step="0.1"
             min="1"
-            style={styles.input}
           />
-        </label>
+        </div>
 
-        <label style={styles.label}>
-          Средний пульс
+        <div className="form-group">
+          <label className="form-label">Средний пульс (уд/мин)</label>
           <input
             type="number"
+            className="input"
             value={heartrate}
             onChange={(e) => setHeartrate(parseFloat(e.target.value))}
             min="60"
             max="220"
-            style={styles.input}
           />
-        </label>
+        </div>
 
-        <label style={styles.label}>
-          Набор высоты (м)
+        <div className="form-group">
+          <label className="form-label">Набор высоты (м)</label>
           <input
             type="number"
+            className="input"
             value={elevation}
             onChange={(e) => setElevation(parseFloat(e.target.value))}
             min="0"
-            style={styles.input}
           />
-        </label>
+        </div>
 
-        <label style={styles.label}>
-          Тип тренировки
+        <div className="form-group">
+          <label className="form-label">Тип тренировки</label>
           <select
+            className="input"
             value={type}
             onChange={(e) => setType(e.target.value)}
-            style={styles.input}
           >
             <option value="easy">Лёгкая</option>
             <option value="long">Длительная</option>
@@ -99,91 +94,31 @@ const PredictPage: React.FC = () => {
             <option value="recovery">Восстановительная</option>
             <option value="race">Соревнование</option>
           </select>
-        </label>
+        </div>
 
-        <button onClick={handlePredict} disabled={loading} style={styles.button}>
+        <button
+          className="btn btn-primary btn-full"
+          onClick={handlePredict}
+          disabled={loading}
+          style={{ marginTop: 8 }}
+        >
           {loading ? '⏳ Считаю...' : '🎯 Предсказать темп'}
         </button>
+
+        {error && <div className="login-error" style={{ marginTop: 16 }}>{error}</div>}
       </div>
 
-      {error && <div style={styles.error}>{error}</div>}
-
       {result && (
-        <div style={styles.result}>
-          <div style={styles.resultLabel}>Прогноз темпа</div>
-          <div style={styles.resultValue}>{result} /км</div>
+        <div className="predict-result animate-fade-up" style={{ maxWidth: 560 }}>
+          <div className="predict-result-label">Прогноз темпа</div>
+          <div className="predict-result-value">
+            {result}
+            <span className="predict-result-unit">/км</span>
+          </div>
         </div>
       )}
-    </div>
+    </>
   );
-};
-
-const styles: Record<string, React.CSSProperties> = {
-  container: {
-    minHeight: '100vh',
-    background: '#0f1419',
-    color: '#fff',
-    padding: 20,
-    fontFamily: '-apple-system, sans-serif',
-    maxWidth: 480,
-    margin: '0 auto',
-  },
-  backBtn: {
-    background: 'none',
-    border: 'none',
-    color: '#3b82f6',
-    fontSize: 14,
-    cursor: 'pointer',
-    padding: 0,
-    marginBottom: 16,
-  },
-  title: { fontSize: 24, marginBottom: 8 },
-  subtitle: { color: '#8892a4', fontSize: 13, marginBottom: 24 },
-  form: { display: 'flex', flexDirection: 'column', gap: 16 },
-  label: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 6,
-    fontSize: 13,
-    color: '#8892a4',
-  },
-  input: {
-    padding: 12,
-    fontSize: 15,
-    background: '#1a2235',
-    border: '1px solid #2a3a52',
-    borderRadius: 8,
-    color: '#fff',
-    outline: 'none',
-  },
-  button: {
-    padding: 14,
-    fontSize: 15,
-    fontWeight: 600,
-    background: '#3b82f6',
-    color: '#fff',
-    border: 'none',
-    borderRadius: 8,
-    cursor: 'pointer',
-    marginTop: 8,
-  },
-  error: {
-    background: 'rgba(239,68,68,0.15)',
-    color: '#ef4444',
-    padding: 12,
-    borderRadius: 8,
-    marginTop: 16,
-    fontSize: 13,
-  },
-  result: {
-    marginTop: 24,
-    padding: 24,
-    background: 'linear-gradient(135deg, #1a2235, #2a3a52)',
-    borderRadius: 12,
-    textAlign: 'center',
-  },
-  resultLabel: { fontSize: 13, color: '#8892a4', marginBottom: 8 },
-  resultValue: { fontSize: 36, fontWeight: 700, color: '#3b82f6' },
 };
 
 export default PredictPage;

@@ -53,6 +53,21 @@ services:
     networks:
       - runwise-network
 
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        REACT_APP_API_URL: http://localhost:8080
+    container_name: runwise-frontend
+    ports:
+      - "3000:80"       # ← снаружи 3000, внутри nginx на 80
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - runwise-network
+
 volumes:
   postgres_data:
     name: runwise_postgres_data
