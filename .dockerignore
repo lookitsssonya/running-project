@@ -1,0 +1,12 @@
+target/
+node_modules/
+client/
+ml-service/venv/
+ml-service/__pycache__/
+ml-service/data/
+ml-service/models/
+.git/
+.idea/
+.vscode/
+*.log
+.env

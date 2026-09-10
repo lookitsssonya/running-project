@@ -15,18 +15,48 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - runwise-network
 
-  pgadmin:
-    image: dpage/pgadmin4:latest
-    container_name: runwise-pgadmin
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@runwise.local
-      PGADMIN_DEFAULT_PASSWORD: admin
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: runwise-ml
     ports:
-      - "5050:80"
+      - "5000:5000"
+    restart: unless-stopped
+    networks:
+      - runwise-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: runwise-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/runwise
+      SPRING_DATASOURCE_USERNAME: runwise
+      SPRING_DATASOURCE_PASSWORD: runwise_secret
+      JWT_SECRET: runwise-super-secret-key-change-in-production-at-least-32-chars
+      SMASHRUN_ACCESS_TOKEN: ${SMASHRUN_ACCESS_TOKEN:-}
+      ML_PREDICTOR_URL: http://ml-service:5000
+      CLIENT_URL: http://localhost:3000
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
+      ml-service:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - runwise-network
 
 volumes:
   postgres_data:
     name: runwise_postgres_data
+
+networks:
+  runwise-network:
+    driver: bridge
