@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: runwise-postgres
+    environment:
+      POSTGRES_DB: runwise
+      POSTGRES_USER: runwise
+      POSTGRES_PASSWORD: runwise_secret
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U runwise"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: runwise-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@runwise.local
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+    name: runwise_postgres_data

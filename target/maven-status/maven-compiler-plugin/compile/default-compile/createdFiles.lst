@@ -1,0 +1,15 @@
+com\runwise\config\SecurityConfig$MockUserFilter.class
+com\runwise\mapper\WorkoutMapper.class
+com\runwise\repository\WorkoutRepository.class
+com\runwise\controller\WorkoutController.class
+com\runwise\entity\Workout$WorkoutBuilder.class
+com\runwise\entity\User.class
+com\runwise\entity\User$UserBuilder.class
+com\runwise\dto\CreateWorkoutRequest.class
+com\runwise\repository\UserRepository.class
+com\runwise\exception\GlobalExceptionHandler.class
+com\runwise\config\SecurityConfig.class
+com\runwise\dto\WorkoutDto.class
+com\runwise\entity\Workout.class
+com\runwise\service\WorkoutService.class
+com\runwise\RunwiseApplication.class
