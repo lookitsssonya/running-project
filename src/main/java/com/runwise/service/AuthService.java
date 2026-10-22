@@ -4,6 +4,7 @@ import com.runwise.config.JwtService;
 import com.runwise.dto.AuthResponse;
 import com.runwise.dto.LoginRequest;
 import com.runwise.dto.RegisterRequest;
+import com.runwise.dto.UpdateProfileRequest;
 import com.runwise.dto.UserDto;
 import com.runwise.entity.User;
 import com.runwise.repository.UserRepository;
@@ -12,6 +13,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -54,6 +57,19 @@ public class AuthService {
         log.info("User logged in: {}", user.getEmail());
 
         return new AuthResponse(token, toDto(user));
+    }
+
+    @Transactional
+    public UserDto updateProfile(UUID userId, UpdateProfileRequest req) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (req.name() != null && !req.name().isBlank()) {
+            user.setName(req.name().trim());
+        }
+
+        log.info("Updated profile for user {}", userId);
+        return toDto(user);
     }
 
     private UserDto toDto(User user) {

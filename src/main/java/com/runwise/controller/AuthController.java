@@ -3,6 +3,7 @@ package com.runwise.controller;
 import com.runwise.dto.AuthResponse;
 import com.runwise.dto.LoginRequest;
 import com.runwise.dto.RegisterRequest;
+import com.runwise.dto.UpdateProfileRequest;
 import com.runwise.dto.UserDto;
 import com.runwise.entity.User;
 import com.runwise.repository.UserRepository;
@@ -40,5 +41,12 @@ public class AuthController {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
         return ResponseEntity.ok(new UserDto(user.getId(), user.getEmail(), user.getName()));
+    }
+
+    @PutMapping("/me")
+    public ResponseEntity<UserDto> updateMe(
+            @RequestAttribute("userId") UUID userId,
+            @RequestBody UpdateProfileRequest request) {
+        return ResponseEntity.ok(authService.updateProfile(userId, request));
     }
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../hooks/useAuth';
+import { useAuth } from '../hooks/AuthContext';
+import Icon from '../components/Icon';
 
 const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -10,12 +11,20 @@ const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
+  const [agree, setAgree] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+
+    // Проверка чекбокса при регистрации
+    if (isRegistering && !agree) {
+      setError('Необходимо согласие на обработку персональных данных');
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -24,7 +33,7 @@ const LoginPage: React.FC = () => {
       } else {
         await login(email, password);
       }
-      navigate('/workouts');
+      navigate('/dashboard');
     } catch (err: any) {
       setError(err.response?.data?.error || 'Ошибка входа');
     } finally {
@@ -33,115 +42,119 @@ const LoginPage: React.FC = () => {
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h1 style={styles.title}>🏃 Runwise</h1>
-        <p style={styles.subtitle}>AI тренер для бегунов</p>
+    <div className="login-page">
+      {/* Левая панель */}
+      <div className="login-left">
+        <div className="app-logo">
+          <div className="app-logo-icon">
+            <Icon name="lightning" size={16} className="icon-filled" />
+          </div>
+          <span className="app-logo-text">Runwise</span>
+        </div>
 
-        <form onSubmit={handleSubmit} style={styles.form}>
+        <div>
+          <p className="login-tag">Анализ тренировок</p>
+          <h2 className="login-hero-title">
+            Тренируйся<br />умнее.
+          </h2>
+          <h2 className="login-hero-title-accent">
+            Беги быстрее.
+          </h2>
+          <p className="login-hero-text">
+            Загружай данные из Smashrun, следи за прогрессом и узнавай свой идеальный темп.
+          </p>
+        </div>
+        
+        <div style={{ height: '40px' }}></div>
+      </div>
+
+      {/* Правая панель (форма) */}
+      <div className="login-right">
+        <form className="login-form" onSubmit={handleSubmit}>
+          <div className="login-header-centered">
+            <h1 className="login-heading">
+              {isRegistering ? 'Регистрация' : 'Вход'}
+            </h1>
+            <p className="login-subheading">
+              {isRegistering
+                ? 'Создайте аккаунт, чтобы начать'
+                : 'Рады видеть вас снова'}
+            </p>
+          </div>
+
           {isRegistering && (
-            <input
-              type="text"
-              placeholder="Имя"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              style={styles.input}
-            />
+            <div className="form-group">
+              <label className="form-label">Имя</label>
+              <input
+                type="text"
+                className="input"
+                placeholder="Ваше имя"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </div>
           )}
 
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            style={styles.input}
-          />
+          <div className="form-group">
+            <label className="form-label">Электронная почта</label>
+            <input
+              type="email"
+              className="input"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
 
-          <input
-            type="password"
-            placeholder="Пароль (мин. 8 символов)"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            minLength={8}
-            style={styles.input}
-          />
+          <div className="form-group">
+            <label className="form-label">Пароль</label>
+            <input
+              type="password"
+              className="input"
+              placeholder="Минимум 8 символов"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              minLength={8}
+            />
+          </div>
 
-          {error && <div style={styles.error}>{error}</div>}
+          {/* Чекбокс согласия (только для регистрации) */}
+          {isRegistering && (
+            <div className="checkbox-group">
+              <input
+                type="checkbox"
+                id="agree"
+                className="checkbox-input"
+                checked={agree}
+                onChange={(e) => setAgree(e.target.checked)}
+              />
+              <label htmlFor="agree" className="checkbox-label">
+                Я согласен с условиями пользования и политикой обработки персональных данных
+              </label>
+            </div>
+          )}
 
-          <button type="submit" disabled={loading} style={styles.button}>
+          {error && <div className="login-error">{error}</div>}
+
+          <button type="submit" className="btn btn-primary btn-full" disabled={loading}>
             {loading ? 'Загрузка...' : isRegistering ? 'Зарегистрироваться' : 'Войти'}
           </button>
-        </form>
 
-        <button
-          onClick={() => setIsRegistering(!isRegistering)}
-          style={styles.switchButton}
-        >
-          {isRegistering ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Зарегистрироваться'}
-        </button>
+          <p className="login-switch">
+            {isRegistering ? 'Уже есть аккаунт?' : 'Нет аккаунта?'}
+            <button type="button" onClick={() => {
+              setIsRegistering(!isRegistering);
+              setError('');
+            }}>
+              {isRegistering ? 'Войти' : 'Зарегистрироваться'}
+            </button>
+          </p>
+        </form>
       </div>
     </div>
   );
-};
-
-const styles: Record<string, React.CSSProperties> = {
-  container: {
-    minHeight: '100vh',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    background: 'linear-gradient(135deg, #0f1419 0%, #1a2235 100%)',
-    fontFamily: '-apple-system, sans-serif',
-  },
-  card: {
-    background: '#1a2235',
-    border: '1px solid #2a3a52',
-    borderRadius: 16,
-    padding: 32,
-    width: '100%',
-    maxWidth: 360,
-    textAlign: 'center',
-  },
-  title: { fontSize: 28, color: '#fff', margin: 0 },
-  subtitle: { color: '#8892a4', marginTop: 4, marginBottom: 24 },
-  form: { display: 'flex', flexDirection: 'column', gap: 12 },
-  input: {
-    padding: 12,
-    fontSize: 15,
-    background: '#0f1419',
-    border: '1px solid #2a3a52',
-    borderRadius: 8,
-    color: '#fff',
-    outline: 'none',
-  },
-  button: {
-    padding: 14,
-    fontSize: 15,
-    fontWeight: 600,
-    background: '#3b82f6',
-    color: '#fff',
-    border: 'none',
-    borderRadius: 8,
-    cursor: 'pointer',
-    marginTop: 8,
-  },
-  error: {
-    background: 'rgba(239,68,68,0.15)',
-    color: '#ef4444',
-    padding: 10,
-    borderRadius: 8,
-    fontSize: 13,
-  },
-  switchButton: {
-    background: 'none',
-    border: 'none',
-    color: '#3b82f6',
-    fontSize: 13,
-    marginTop: 16,
-    cursor: 'pointer',
-  },
 };
 
 export default LoginPage;

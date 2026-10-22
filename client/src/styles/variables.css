@@ -1,16 +1,31 @@
 :root {
-  /* Цвета */
-  --color-bg: #0f1419;
-  --color-bg-secondary: #1a2235;
-  --color-bg-tertiary: #232f47;
-  --color-border: #2a3a52;
-  --color-text: #ffffff;
-  --color-text-secondary: #8892a4;
-  --color-accent: #3b82f6;
-  --color-accent-hover: #2563eb;
-  --color-success: #10b981;
+  /* Цвета из Figma */
+  --color-bg: #0b0b10;
+  --color-bg-secondary: #111118;
+  --color-bg-tertiary: #1a1a26;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text: #eeeef5;
+  --color-text-secondary: #8888a0;
+  --color-accent: #c8ff00;
+  --color-accent-hover: #b8ef00;
+  --color-success: #c8ff00;
   --color-warning: #f59e0b;
-  --color-danger: #ef4444;
+  --color-danger: #ff4466;
+
+  /* Chart-цвета */
+  --color-chart-1: #c8ff00;
+  --color-chart-2: #00d4ff;
+  --color-chart-3: #ff6b35;
+  --color-chart-4: #a855f7;
+  --color-chart-5: #f59e0b;
+
+  /* Run types */
+  --color-easy: #00d4ff;
+  --color-long: #c8ff00;
+  --color-tempo: #ff6b35;
+  --color-base: #a855f7;
+  --color-interval: #ff4466;
+  --color-recovery: #10b981;
 
   /* Отступы */
   --spacing-xs: 4px;
@@ -21,10 +36,11 @@
   --spacing-2xl: 48px;
 
   /* Скругления */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
 
   /* Тени */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -36,7 +52,8 @@
   --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Layout */
-  --sidebar-width: 240px;
-  --topbar-height: 64px;
+  /* Шрифты */
+  --font-display: 'Barlow Condensed', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'DM Mono', 'SF Mono', monospace;
 }

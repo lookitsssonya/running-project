@@ -1,71 +1,73 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../hooks/useAuth';
+import { useAuth } from '../hooks/AuthContext';
+import Icon, { IconName } from './Icon';
 
 interface LayoutProps {
   children: React.ReactNode;
 }
 
-const NAV_ITEMS = [
-  { path: '/home', icon: '🏠', label: 'Главная' },
-  { path: '/workouts', icon: '📅', label: 'Тренировки' },
-  { path: '/predict', icon: '🎯', label: 'Прогноз' },
-  { path: '/profile', icon: '👤', label: 'Профиль' },
+const NAV_ITEMS: { path: string; icon: IconName; label: string }[] = [
+  { path: '/dashboard', icon: 'dashboard', label: 'Главная' },
+  { path: '/run-log',   icon: 'run',       label: 'Тренировки' },
+  { path: '/predict',   icon: 'target',    label: 'Прогноз' },
+  { path: '/profile',   icon: 'user',      label: 'Профиль' },
 ];
+
+const PAGE_TITLES: Record<string, string> = {
+  '/dashboard': 'Главная',
+  '/run-log':   'Тренировки',
+  '/predict':   'Прогноз темпа',
+  '/profile':   'Профиль',
+};
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
 
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
+  const currentTitle = PAGE_TITLES[location.pathname] || 'Runwise';
+  const initial = (user?.name || user?.email || 'U').charAt(0).toUpperCase();
 
   return (
-    <div className="app-layout">
-      {/* Sidebar (desktop) */}
-      <aside className="sidebar">
-        <div className="sidebar-logo">Runwise</div>
+    <div className="app">
+      <header className="app-header">
+        <div className="app-header-left">
+          <div className="app-logo">
+            <div className="app-logo-icon">
+              <Icon name="lightning" size={16} className="icon-filled" />
+            </div>
+            <span className="app-logo-text">Runwise</span>
+          </div>
+          <span className="app-header-divider">|</span>
+          <span className="app-header-title">{currentTitle}</span>
+        </div>
 
-        <nav className="sidebar-nav">
-          {NAV_ITEMS.map((item) => (
+        <div className="app-header-right">
+          <div className="header-avatar" onClick={() => navigate('/profile')}>
+            {initial}
+          </div>
+        </div>
+      </header>
+
+      <main className="app-main">{children}</main>
+
+      <nav className="bottom-nav">
+        {NAV_ITEMS.map((item) => {
+          const isActive = location.pathname === item.path;
+          return (
             <button
               key={item.path}
-              className={`nav-link ${location.pathname === item.path ? 'active' : ''}`}
+              className={`nav-item ${isActive ? 'active' : ''}`}
               onClick={() => navigate(item.path)}
             >
-              <span className="nav-icon">{item.icon}</span>
-              <span>{item.label}</span>
+              <span className="nav-icon">
+                <Icon name={item.icon} size={22} />
+              </span>
+              <span className="nav-label">{item.label}</span>
             </button>
-          ))}
-        </nav>
-
-        <div className="sidebar-user">
-          <div className="sidebar-user-name">{user?.name || 'Пользователь'}</div>
-          <div className="sidebar-user-email">{user?.email}</div>
-          <button className="btn btn-secondary btn-full" onClick={handleLogout}>
-            Выйти
-          </button>
-        </div>
-      </aside>
-
-      {/* Main content */}
-      <main className="main-content">{children}</main>
-
-      {/* Mobile nav */}
-      <nav className="mobile-nav">
-        {NAV_ITEMS.map((item) => (
-          <button
-            key={item.path}
-            className={`mobile-nav-item ${location.pathname === item.path ? 'active' : ''}`}
-            onClick={() => navigate(item.path)}
-          >
-            <span className="nav-icon">{item.icon}</span>
-            <span>{item.label}</span>
-          </button>
-        ))}
+          );
+        })}
       </nav>
     </div>
   );

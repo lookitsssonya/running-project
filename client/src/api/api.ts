@@ -7,7 +7,6 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
-// Автоматически подставляем JWT в каждый запрос
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('runwise_token');
   if (token && config.headers) {
@@ -16,7 +15,6 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// При 401 — разлогиниваем
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -41,6 +39,10 @@ export interface User {
 export interface AuthResponse {
   token: string;
   user: User;
+}
+
+export interface UpdateProfileRequest {
+  name?: string;
 }
 
 export interface Workout {
@@ -84,6 +86,10 @@ export const authApi = {
   },
   me: async (): Promise<User> => {
     const { data } = await api.get<User>('/api/auth/me');
+    return data;
+  },
+  updateMe: async (updates: UpdateProfileRequest): Promise<User> => {
+    const { data } = await api.put<User>('/api/auth/me', updates);
     return data;
   },
 };
@@ -156,6 +162,15 @@ export const formatTime = (seconds: number): string => {
   const s = Math.round(seconds % 60);
   if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   return `${m}:${s.toString().padStart(2, '0')}`;
+};
+
+export const formatDuration = (seconds: number): string => {
+  if (!seconds || seconds <= 0) return '0 мин';
+  const h = Math.floor(seconds / 3600);
+  const m = Math.round((seconds % 3600) / 60);
+  if (h === 0) return `${m} мин`;
+  if (m === 0) return `${h} ч`;
+  return `${h} ч ${m} мин`;
 };
 
 export const formatDate = (iso: string): string => {
