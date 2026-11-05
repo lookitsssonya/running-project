@@ -8,6 +8,7 @@ import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Base64;
 
@@ -22,10 +23,14 @@ public class TokenEncryptor {
     private final SecureRandom secureRandom = new SecureRandom();
 
     public TokenEncryptor(@Value("${app.security.encryption-key}") String key) {
-        byte[] keyBytes = key.getBytes(StandardCharsets.UTF_8);
-        byte[] validKey = new byte[32];
-        System.arraycopy(keyBytes, 0, validKey, 0, Math.min(keyBytes.length, 32));
-        this.keySpec = new SecretKeySpec(validKey, "AES");
+        try {
+            // ИСПОЛЬЗУЕМ SHA-256 ДЛЯ ГАРАНТИРОВАННОГО ПОЛУЧЕНИЯ 32 БАЙТ (256 БИТ)
+            MessageDigest sha = MessageDigest.getInstance("SHA-256");
+            byte[] validKey = sha.digest(key.getBytes(StandardCharsets.UTF_8));
+            this.keySpec = new SecretKeySpec(validKey, "AES");
+        } catch (Exception e) {
+            throw new RuntimeException("Ошибка инициализации шифрования: не удалось создать ключ", e);
+        }
     }
 
     public String encrypt(String plainText) {

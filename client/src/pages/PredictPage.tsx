@@ -116,7 +116,9 @@ const PredictPage: React.FC = () => {
         </div>
 
         <div className={`predict-result-card ${result ? 'filled' : ''}`}>
-          <div className="card-title">Результат</div>
+          {result && (
+            <div className="card-title">Результат</div>
+          )}
 
           <div className="predict-result-body">
             {result ? (
@@ -126,11 +128,6 @@ const PredictPage: React.FC = () => {
                   {result}
                   <span className="predict-result-unit">/км</span>
                 </div>
-                {resultSeconds && (
-                  <div className="predict-result-detail">
-                    {resultSeconds.toFixed(0)} сек / км
-                  </div>
-                )}
                 <div className="predict-result-hint">
                   {distance} км · пульс {heartrate} уд/мин · набор {elevation} м
                 </div>
@@ -138,11 +135,11 @@ const PredictPage: React.FC = () => {
             ) : (
               <div className="predict-empty">
                 <div className="predict-empty-icon">
-                  <Icon name="chart" size={48} />
+                  <Icon name="chart" size={36} />
                 </div>
                 <div className="predict-empty-title">Здесь появится прогноз</div>
                 <div className="predict-empty-text">
-                  Заполните форму слева и нажмите «Рассчитать темп»
+                  Заполните параметры слева и нажмите «Рассчитать темп»
                 </div>
               </div>
             )}

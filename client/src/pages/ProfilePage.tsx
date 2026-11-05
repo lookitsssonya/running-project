@@ -141,8 +141,8 @@ const ProfilePage: React.FC = () => {
         {loading ? (
           <div className="loader"></div>
         ) : personalBests.length === 0 ? (
-          <p className="loading-text">
-            Пока нет тренировок, подходящих под стандартные дистанции (±5% от 5К, 10К, 21К, 42К).
+          <p className="loading-text" style={{ fontSize: '15px', color: 'var(--color-text-secondary)', textAlign: 'center', padding: '20px 0' }}>
+            У вас пока нет рекордов. Загрузите тренировки, чтобы система рассчитала ваши лучшие результаты.
           </p>
         ) : (
           <div>

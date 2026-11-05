@@ -66,7 +66,9 @@ const DashboardPage: React.FC = () => {
   const displayName =
     user?.name?.trim() || user?.email?.split('@')[0] || 'бегун';
 
-  const totalDistance = workouts.reduce((s, w) => s + w.distance, 0) / 1000;
+  const totalDistance = workouts.length > 0 
+    ? workouts.reduce((s, w) => s + (w.distance || 0), 0) / 1000 
+    : 0;
   const totalTime = workouts.reduce((s, w) => s + w.movingTime, 0);
   const paces = workouts.filter((w) => w.averagePace > 0).map((w) => w.averagePace);
   const avgPace = paces.length > 0 ? Math.round(paces.reduce((a, b) => a + b, 0) / paces.length) : 0;
@@ -87,7 +89,7 @@ const DashboardPage: React.FC = () => {
             <Icon name="sync" size={20} />
           </div>
           <div>
-            <div className="sync-card-title">Интеграция с Polar</div>
+            <div className="sync-card-title">Синхронизация тренировок</div>
             <div className="sync-card-text">
               Нажмите, чтобы подключить аккаунт и загрузить тренировки
             </div>
@@ -137,7 +139,12 @@ const DashboardPage: React.FC = () => {
           <span className="metric-label">Общее время</span>
           <div className="metric-value-row">
             <span className="metric-value">
-              {totalHours > 0 ? `${totalHours} ч ` : ''}
+              {totalHours > 0 ? (
+                <>
+                  {totalHours}
+                  <span className="metric-unit" style={{ fontSize: '14px', marginRight: '4px' }}>ч</span>
+                </>
+              ) : null}
               {totalMinutes}
             </span>
             <span className="metric-unit">мин</span>
@@ -151,7 +158,12 @@ const DashboardPage: React.FC = () => {
         {loading ? (
           <div className="loader"></div>
         ) : recentWorkouts.length === 0 ? (
-          <p className="loading-text">Пока нет тренировок. Нажмите «Синхронизировать».</p>
+          <div style={{ textAlign: 'center', padding: '40px 20px' }}>
+            <p style={{ fontSize: '20px', fontWeight: 600, color: 'var(--color-text)' }}>Пока нет тренировок</p>
+            <p style={{ fontSize: '14px', color: 'var(--color-text-secondary)', marginTop: '8px' }}>
+              Нажмите «Синхронизировать» выше, чтобы загрузить свои пробежки
+            </p>
+          </div>
         ) : (
           <div className="workouts-table">
             <div className="workouts-header">

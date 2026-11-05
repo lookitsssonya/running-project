@@ -836,7 +836,8 @@ select.input option {
 }
 
 .predict-result-card .card-title {
-  margin-bottom: 24px;
+  margin-bottom: 0;
+  justify-content: center;
 }
 
 .predict-result-card.filled {
@@ -854,13 +855,25 @@ select.input option {
   min-height: 320px;
 }
 
-.predict-result-label {
-  font-family: var(--font-mono);
-  font-size: 12px;
+.predict-result-header {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--color-text-secondary);
-  margin-bottom: 16px;
+  text-align: center;
+  color: var(--color-text);
+  margin-bottom: 32px;
+  letter-spacing: 0.05em;
+}
+
+.predict-result-label {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+  margin-bottom: 12px;
 }
 
 .predict-result-value {
@@ -870,6 +883,9 @@ select.input option {
   color: var(--color-accent);
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
 }
 
 .predict-result-unit {
@@ -1193,7 +1209,6 @@ select.input option {
   margin-bottom: 0;
 }
 
-/* Чекбокс */
 .checkbox-group {
   display: flex;
   align-items: flex-start;

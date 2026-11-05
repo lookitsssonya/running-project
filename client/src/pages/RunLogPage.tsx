@@ -30,7 +30,12 @@ const RunLogPage: React.FC = () => {
       {loading ? (
         <div className="loader"></div>
       ) : workouts.length === 0 ? (
-        <p className="loading-text">Нет тренировок. Синхронизируйте данные на дашборде.</p>
+        <div style={{ textAlign: 'center', padding: '60px 20px' }}>
+          <p style={{ fontSize: '22px', fontWeight: 600, color: 'var(--color-text)' }}>Здесь пока пусто</p>
+          <p style={{ fontSize: '15px', color: 'var(--color-text-secondary)', marginTop: '8px' }}>
+            Перейдите на главную страницу и синхронизируйте тренировки
+          </p>
+        </div>
       ) : (
         <div className="workouts-table">
           <div className="workouts-header">
