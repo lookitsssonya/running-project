@@ -105,7 +105,6 @@ const ProfilePage: React.FC = () => {
 
   return (
     <div className="page">
-      {/* Hero */}
       <div className="profile-hero">
         <div className="profile-hero-row">
           <div className="profile-avatar">{initial}</div>
@@ -134,7 +133,6 @@ const ProfilePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Личные рекорды */}
       <div className="card">
         <div className="card-title">
           <Icon name="trophy" size={14} />
@@ -172,7 +170,6 @@ const ProfilePage: React.FC = () => {
         )}
       </div>
 
-      {/* Аккаунт */}
       <div className="card">
         <div className="card-title">Аккаунт</div>
 

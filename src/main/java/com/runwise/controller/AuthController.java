@@ -8,12 +8,15 @@ import com.runwise.dto.UserDto;
 import com.runwise.entity.User;
 import com.runwise.repository.UserRepository;
 import com.runwise.service.AuthService;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
+import java.util.Map;
 import java.util.UUID;
 
 @RestController
@@ -48,5 +51,11 @@ public class AuthController {
             @RequestAttribute("userId") UUID userId,
             @RequestBody UpdateProfileRequest request) {
         return ResponseEntity.ok(authService.updateProfile(userId, request));
+    }
+
+    @GetMapping("/connect-polar-url")
+    public ResponseEntity<Map<String, String>> getConnectPolarUrl(@RequestAttribute("userId") UUID userId) {
+        String url = "http://localhost:8080/oauth2/authorization/polar?state=" + userId.toString();
+        return ResponseEntity.ok(Map.of("url", url));
     }
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useAuth } from '../hooks/AuthContext';
 import Icon from '../components/Icon';
 
@@ -19,7 +19,6 @@ const LoginPage: React.FC = () => {
     e.preventDefault();
     setError('');
 
-    // Проверка чекбокса при регистрации
     if (isRegistering && !agree) {
       setError('Необходимо согласие на обработку персональных данных');
       return;
@@ -43,7 +42,6 @@ const LoginPage: React.FC = () => {
 
   return (
     <div className="login-page">
-      {/* Левая панель */}
       <div className="login-left">
         <div className="app-logo">
           <div className="app-logo-icon">
@@ -68,7 +66,6 @@ const LoginPage: React.FC = () => {
         <div style={{ height: '40px' }}></div>
       </div>
 
-      {/* Правая панель (форма) */}
       <div className="login-right">
         <form className="login-form" onSubmit={handleSubmit}>
           <div className="login-header-centered">
@@ -120,7 +117,6 @@ const LoginPage: React.FC = () => {
             />
           </div>
 
-          {/* Чекбокс согласия (только для регистрации) */}
           {isRegistering && (
             <div className="checkbox-group">
               <input

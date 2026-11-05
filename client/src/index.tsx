@@ -16,7 +16,6 @@ root.render(
   </React.StrictMode>
 );
 
-// Регистрируем Service Worker для PWA
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker

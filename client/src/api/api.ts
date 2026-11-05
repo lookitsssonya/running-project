@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080';
 
-const api = axios.create({
+export const api = axios.create({
   baseURL: API_URL,
   headers: { 'Content-Type': 'application/json' },
 });
@@ -27,8 +27,6 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-
-// ============ TYPES ============
 
 export interface User {
   id: string;
@@ -73,8 +71,6 @@ export interface PredictPaceResponse {
   predicted_pace_formatted: string;
 }
 
-// ============ AUTH ============
-
 export const authApi = {
   register: async (email: string, password: string, name: string): Promise<AuthResponse> => {
     const { data } = await api.post<AuthResponse>('/api/auth/register', { email, password, name });
@@ -94,8 +90,6 @@ export const authApi = {
   },
 };
 
-// ============ WORKOUTS ============
-
 export const workoutsApi = {
   list: async (): Promise<Workout[]> => {
     const { data } = await api.get<Workout[]>('/api/workouts');
@@ -114,8 +108,6 @@ export const workoutsApi = {
   },
 };
 
-// ============ PREDICTIONS ============
-
 export const predictionsApi = {
   predictPace: async (request: PredictPaceRequest): Promise<PredictPaceResponse> => {
     const { data } = await api.post<PredictPaceResponse>('/api/predictions/pace', request);
@@ -127,20 +119,12 @@ export const predictionsApi = {
   },
 };
 
-// ============ SMASHRUN ============
-
-export const smashrunApi = {
+export const polarApi = {
   sync: async (count: number = 20): Promise<{ imported: number; skipped: number; totalFetched: number }> => {
-    const { data } = await api.post(`/api/smashrun/sync?count=${count}`);
-    return data;
-  },
-  health: async () => {
-    const { data } = await api.get('/api/smashrun/health');
+    const { data } = await api.post(`/api/polar/sync?count=${count}`);
     return data;
   },
 };
-
-// ============ UTILS ============
 
 export const formatPace = (secondsPerKm: number): string => {
   if (!secondsPerKm || secondsPerKm <= 0) return '—';

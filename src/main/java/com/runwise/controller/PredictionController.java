@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import java.util.UUID;
 
 import java.util.Map;
 
@@ -19,8 +20,9 @@ public class PredictionController {
 
     @PostMapping("/pace")
     public ResponseEntity<PredictPaceResponse> predictPace(
-            @Valid @RequestBody PredictPaceRequest request) {
-        return ResponseEntity.ok(predictionService.predictPace(request));
+            @Valid @RequestBody PredictPaceRequest request,
+            @RequestAttribute("userId") UUID userId) {
+        return ResponseEntity.ok(predictionService.predictPace(request, userId));
     }
 
     @GetMapping("/health")

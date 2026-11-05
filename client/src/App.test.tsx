@@ -4,5 +4,6 @@ import App from './App';
 
 test('renders login page by default', () => {
   render(<App />);
-  expect(screen.getByText(/welcome back/i)).toBeInTheDocument();
+  const headingElement = screen.getByText(/рады видеть вас снова/i);
+  expect(headingElement).toBeInTheDocument();
 });

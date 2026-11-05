@@ -32,6 +32,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             @NonNull HttpServletResponse response,
             @NonNull FilterChain filterChain) throws ServletException, IOException {
 
+        String path = request.getRequestURI();
+
+        if (path.startsWith("/login/oauth2/") || path.startsWith("/oauth2/") || path.equals("/login")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         String authHeader = request.getHeader("Authorization");
         log.info("=== JWT FILTER START === path={}", request.getRequestURI());
         log.info("Authorization header present: {}", authHeader != null);

@@ -49,7 +49,6 @@ const PredictPage: React.FC = () => {
       </div>
 
       <div className="predict-layout">
-        {/* Форма */}
         <div className="card predict-form-card">
           <div className="card-title">Параметры тренировки</div>
 
@@ -116,7 +115,6 @@ const PredictPage: React.FC = () => {
           {error && <div className="login-error" style={{ marginTop: 16 }}>{error}</div>}
         </div>
 
-        {/* Результат */}
         <div className={`predict-result-card ${result ? 'filled' : ''}`}>
           <div className="card-title">Результат</div>
 

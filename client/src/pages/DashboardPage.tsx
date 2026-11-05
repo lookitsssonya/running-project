@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import {
+  api,
   workoutsApi,
-  smashrunApi,
+  polarApi,
   formatPace,
   formatTime,
   formatDate,
@@ -32,13 +33,13 @@ const DashboardPage: React.FC = () => {
     loadWorkouts();
   }, []);
 
-  const handleSync = async () => {
+  const handlePolarClick = async () => {
     setSyncing(true);
     setSyncMessage('');
+    
     try {
-      const result = await smashrunApi.sync(20);
+      const result = await polarApi.sync(20);
       
-      // Человеческий текст вместо "импортировано/пропущено"
       if (result.imported === 0) {
         setSyncMessage('Новых тренировок нет');
       } else {
@@ -47,7 +48,16 @@ const DashboardPage: React.FC = () => {
       
       await loadWorkouts();
     } catch (err: any) {
-      setSyncMessage('Ошибка: ' + (err.response?.data?.error || err.message));
+      if (err.response?.data?.error === 'Polar not connected') {
+        try {
+          const response = await api.get('/api/auth/connect-polar-url');
+          window.location.href = response.data.url;
+        } catch (connectErr) {
+          setSyncMessage('Ошибка подключения Polar');
+        }
+      } else {
+        setSyncMessage('Ошибка: ' + (err.response?.data?.error || err.message));
+      }
     } finally {
       setSyncing(false);
     }
@@ -71,19 +81,20 @@ const DashboardPage: React.FC = () => {
         <h1 className="page-title">Привет, {displayName}!</h1>
       </div>
 
-      {/* Синхронизация */}
       <div className="sync-card">
         <div className="sync-card-content">
           <div className="sync-card-icon">
             <Icon name="sync" size={20} />
           </div>
           <div>
-            <div className="sync-card-title">Синхронизация с Smashrun</div>
-            <div className="sync-card-text">Загрузите последние тренировки из сервиса</div>
+            <div className="sync-card-title">Интеграция с Polar</div>
+            <div className="sync-card-text">
+              Нажмите, чтобы подключить аккаунт и загрузить тренировки
+            </div>
           </div>
         </div>
-        <button className="btn btn-primary" onClick={handleSync} disabled={syncing}>
-          {syncing ? 'Синхронизация...' : 'Синхронизировать'}
+        <button className="btn btn-primary" onClick={handlePolarClick} disabled={syncing}>
+          {syncing ? 'Загрузка...' : 'Синхронизировать'}
         </button>
       </div>
 
@@ -94,7 +105,6 @@ const DashboardPage: React.FC = () => {
         </div>
       )}
 
-      {/* Метрики */}
       <div className="metrics-grid">
         <div className="metric-card accent">
           <span className="metric-label">Всего пройдено</span>
@@ -136,7 +146,6 @@ const DashboardPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Последние тренировки */}
       <div className="card">
         <div className="card-title">Последние тренировки</div>
         {loading ? (
@@ -150,7 +159,6 @@ const DashboardPage: React.FC = () => {
               <span className="col-dist">Дистанция</span>
               <span className="col-time">Время</span>
               <span className="col-pace">Темп</span>
-              
             </div>
             {recentWorkouts.map((w) => (
               <div key={w.id} className="workout-row">

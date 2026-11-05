@@ -18,8 +18,6 @@ from model import train, load_model, predict, WORKOUT_TYPES
 app = FastAPI(title="Runwise ML Service", version="1.0.0")
 
 
-# ============ Schemas ============
-
 class WorkoutSample(BaseModel):
     distance_km: float = Field(..., gt=0, le=100)
     average_heartrate: float = Field(..., ge=40, le=230)
@@ -43,8 +41,6 @@ class PredictRequest(BaseModel):
     type: str
 
 
-# ============ Endpoints ============
-
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -59,7 +55,6 @@ def train_endpoint(request: TrainRequest):
     import pandas as pd
     df = pd.DataFrame([s.model_dump() for s in request.samples])
 
-    # Валидация типов
     unknown_types = set(df["type"].unique()) - set(WORKOUT_TYPES)
     if unknown_types:
         raise HTTPException(status_code=400, detail=f"Unknown workout types: {unknown_types}")

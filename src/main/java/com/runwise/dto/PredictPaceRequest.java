@@ -1,10 +1,7 @@
 package com.runwise.dto;
 
-import jakarta.validation.constraints.DecimalMax;
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
+import java.util.UUID;
 
 public record PredictPaceRequest(
         @NotNull @DecimalMin("0.5") @DecimalMax("100.0")
@@ -23,5 +20,8 @@ public record PredictPaceRequest(
         Integer day_of_week,
 
         @NotNull
-        String type
+        String type,
+
+        Double user_avg_pace,
+        Double user_avg_hr
 ) {}
