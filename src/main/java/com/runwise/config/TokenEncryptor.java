@@ -24,7 +24,6 @@ public class TokenEncryptor {
 
     public TokenEncryptor(@Value("${app.security.encryption-key}") String key) {
         try {
-            // ИСПОЛЬЗУЕМ SHA-256 ДЛЯ ГАРАНТИРОВАННОГО ПОЛУЧЕНИЯ 32 БАЙТ (256 БИТ)
             MessageDigest sha = MessageDigest.getInstance("SHA-256");
             byte[] validKey = sha.digest(key.getBytes(StandardCharsets.UTF_8));
             this.keySpec = new SecretKeySpec(validKey, "AES");

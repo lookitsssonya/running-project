@@ -34,7 +34,6 @@ public class PolarLoginSuccessHandler {
             String registrationId = authToken.getClientRegistration().getRegistrationId();
             
             if ("polar".equals(registrationId)) {
-                log.info("=== ЭТО ТОЧНО POLAR ===");
 
                 OAuth2AuthorizedClient client = clientService.loadAuthorizedClient(
                         "polar", authToken.getName());
@@ -75,7 +74,6 @@ public class PolarLoginSuccessHandler {
                         }
                 );
 
-                log.info("УСПЕХ: Polar токен сохранен для пользователя {}", userId);
             }
         } else {
             log.warn("Событие не от Polar или это другой тип: {}", event.getAuthentication().getClass());

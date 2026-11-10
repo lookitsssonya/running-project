@@ -1,7 +1,7 @@
-"""Генерация синтетических тренировок с четкой зависимостью."""
-import pandas as pd
-import numpy as np
 import os
+
+import numpy as np
+import pandas as pd
 
 np.random.seed(42)
 os.makedirs("data", exist_ok=True)
@@ -25,10 +25,12 @@ rows = []
 for user_id in range(n_users):
     user_max_hr = np.random.normal(190, 5)
     user_easy_pace = np.random.normal(330, 15)
-    
+
     for _ in range(workouts_per_user):
-        workout_type = np.random.choice(types, p=[0.3, 0.2, 0.15, 0.1, 0.05, 0.1, 0.1])
-        
+        workout_type = np.random.choice(
+            types, p=[0.3, 0.2, 0.15, 0.1, 0.05, 0.1, 0.1]
+        )
+
         if workout_type == "long":
             distance_km = np.random.uniform(15, 30)
         elif workout_type == "recovery":
@@ -43,7 +45,7 @@ for user_id in range(n_users):
         pace += np.random.normal(0, 2)
         pace = max(180, pace)
 
-        hr = 250 - (pace / 3.0) 
+        hr = 250 - (pace / 3.0)
         hr += (user_max_hr - 190) * 0.5
         hr += np.random.normal(0, 1)
         hr = max(100, min(220, hr))
@@ -52,15 +54,17 @@ for user_id in range(n_users):
         hour_of_day = np.random.randint(5, 22)
         day_of_week = np.random.randint(0, 7)
 
-        rows.append({
-            "distance_km": round(distance_km, 2),
-            "average_heartrate": round(hr, 1),
-            "total_elevation_gain": round(total_elevation_gain, 1),
-            "hour_of_day": hour_of_day,
-            "day_of_week": day_of_week,
-            "type": workout_type,
-            "average_pace": round(pace, 1),
-        })
+        rows.append(
+            {
+                "distance_km": round(distance_km, 2),
+                "average_heartrate": round(hr, 1),
+                "total_elevation_gain": round(total_elevation_gain, 1),
+                "hour_of_day": hour_of_day,
+                "day_of_week": day_of_week,
+                "type": workout_type,
+                "average_pace": round(pace, 1),
+            }
+        )
 
 df = pd.DataFrame(rows)
 df.to_csv("data/workouts.csv", index=False)

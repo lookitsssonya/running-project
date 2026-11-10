@@ -40,7 +40,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         String authHeader = request.getHeader("Authorization");
-        log.info("=== JWT FILTER START === path={}", request.getRequestURI());
         log.info("Authorization header present: {}", authHeader != null);
 
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
@@ -64,7 +63,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
                     SecurityContextHolder.getContext().setAuthentication(authentication);
-                    log.info("SET AUTHENTICATION for userId={}", userId);
+                    log.info("Set authentication for userId={}", userId);
                 } else if (!valid) {
                     log.warn("Token is not valid");
                 } else {
@@ -78,7 +77,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             log.info("No Bearer token found");
         }
 
-        log.info("=== JWT FILTER END === auth={}", SecurityContextHolder.getContext().getAuthentication());
         filterChain.doFilter(request, response);
     }
 }

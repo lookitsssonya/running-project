@@ -13,19 +13,30 @@
 - average_pace: темп в секундах на километр
 """
 
-import pandas as pd
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_absolute_error, r2_score
-from sklearn.preprocessing import OneHotEncoder
-from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
-import joblib
 import os
 
-MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "pace_model.pkl")
+import joblib
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_absolute_error, r2_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder
 
-WORKOUT_TYPES = ["easy", "long", "tempo", "interval", "race", "recovery", "fartlek"]
+MODEL_PATH = os.path.join(
+    os.path.dirname(__file__), "models", "pace_model.pkl"
+)
+
+WORKOUT_TYPES = [
+    "easy",
+    "long",
+    "tempo",
+    "interval",
+    "race",
+    "recovery",
+    "fartlek",
+]
 
 
 def build_pipeline():
@@ -42,7 +53,13 @@ def build_pipeline():
     preprocessor = ColumnTransformer(
         transformers=[
             ("num", "passthrough", numeric_features),
-            ("cat", OneHotEncoder(handle_unknown="ignore", categories=[WORKOUT_TYPES]), categorical_features),
+            (
+                "cat",
+                OneHotEncoder(
+                    handle_unknown="ignore", categories=[WORKOUT_TYPES]
+                ),
+                categorical_features,
+            ),
         ]
     )
 
@@ -63,8 +80,15 @@ def train(df: pd.DataFrame) -> dict:
     distance_km, average_heartrate, total_elevation_gain, hour_of_day,
     day_of_week, type, average_pace
     """
-    required = ["distance_km", "average_heartrate", "total_elevation_gain",
-                "hour_of_day", "day_of_week", "type", "average_pace"]
+    required = [
+        "distance_km",
+        "average_heartrate",
+        "total_elevation_gain",
+        "hour_of_day",
+        "day_of_week",
+        "type",
+        "average_pace",
+    ]
     missing = [c for c in required if c not in df.columns]
     if missing:
         raise ValueError(f"Missing columns: {missing}")
@@ -73,7 +97,9 @@ def train(df: pd.DataFrame) -> dict:
     y = df["average_pace"]
 
     if len(df) < 10:
-        raise ValueError(f"Not enough data to train: {len(df)} rows (need at least 10)")
+        raise ValueError(
+            f"Not enough data to train: {len(df)} rows (need at least 10)"
+        )
 
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.2, random_state=42
@@ -86,7 +112,6 @@ def train(df: pd.DataFrame) -> dict:
     mae = mean_absolute_error(y_test, y_pred)
     r2 = r2_score(y_test, y_pred)
 
-    # Сохранить модель
     os.makedirs(os.path.dirname(MODEL_PATH), exist_ok=True)
     joblib.dump(pipeline, MODEL_PATH)
 
