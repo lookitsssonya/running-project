@@ -1,0 +1,315 @@
+openapi: 3.0.1
+info:
+  title: Runwise API
+  version: 1.0.0
+  description: REST API для веб-приложения анализа тренировок и ML-прогнозирования темпа.
+servers:
+  - url: http://localhost:8080
+    description: Local server
+
+paths:
+  /api/auth/register:
+    post:
+      tags:
+        - auth-controller
+      operationId: register
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      responses:
+        '201':
+          description: Created
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /api/auth/login:
+    post:
+      tags:
+        - auth-controller
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /api/auth/me:
+    get:
+      tags:
+        - auth-controller
+      operationId: me
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UserDto'
+    put:
+      tags:
+        - auth-controller
+      operationId: updateMe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UserDto'
+  /api/auth/connect-polar-url:
+    get:
+      tags:
+        - auth-controller
+      operationId: getConnectPolarUrl
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+  /api/workouts:
+    get:
+      tags:
+        - workout-controller
+      operationId: getWorkouts
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkoutDto'
+    post:
+      tags:
+        - workout-controller
+      operationId: createWorkout
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateWorkoutRequest'
+        required: true
+      responses:
+        '201':
+          description: Created
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/WorkoutDto'
+  /api/workouts/{id}:
+    get:
+      tags:
+        - workout-controller
+      operationId: getWorkout
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/WorkoutDto'
+    delete:
+      tags:
+        - workout-controller
+      operationId: deleteWorkout
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: No Content
+  /api/polar/sync:
+    post:
+      tags:
+        - polar-controller
+      operationId: sync
+      parameters:
+        - name: count
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /api/predictions/pace:
+    post:
+      tags:
+        - prediction-controller
+      operationId: predictPace
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PredictPaceRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/PredictPaceResponse'
+components:
+  schemas:
+    RegisterRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        name:
+          type: string
+      required:
+        - email
+        - password
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required:
+        - email
+        - password
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        user:
+          $ref: '#/components/schemas/UserDto'
+    UserDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+        name:
+          type: string
+    UpdateProfileRequest:
+      type: object
+      properties:
+        name:
+          type: string
+    WorkoutDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        distance:
+          type: integer
+        movingTime:
+          type: integer
+        averagePace:
+          type: integer
+        averageHeartrate:
+          type: number
+        maxHeartrate:
+          type: number
+        totalElevationGain:
+          type: number
+        workoutDate:
+          type: string
+          format: date-time
+        type:
+          type: string
+        source:
+          type: string
+    CreateWorkoutRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        distance:
+          type: integer
+        movingTime:
+          type: integer
+        averageHeartrate:
+          type: number
+        maxHeartrate:
+          type: number
+        totalElevationGain:
+          type: number
+        workoutDate:
+          type: string
+          format: date-time
+        type:
+          type: string
+      required:
+        - distance
+        - movingTime
+        - workoutDate
+    PredictPaceRequest:
+      type: object
+      properties:
+        distance_km:
+          type: number
+        average_heartrate:
+          type: number
+        total_elevation_gain:
+          type: number
+        hour_of_day:
+          type: integer
+        day_of_week:
+          type: integer
+        type:
+          type: string
+      required:
+        - distance_km
+        - average_heartrate
+        - hour_of_day
+        - day_of_week
+        - type
+    PredictPaceResponse:
+      type: object
+      properties:
+        predicted_pace_seconds:
+          type: number
+        predicted_pace_formatted:
+          type: string
