@@ -107,10 +107,10 @@ docker-compose up -d --build
 | [01-requirements](docs/01-requirements) | [Use Case диаграмма](docs/01-requirements/use-case-diagram.md)<br>[Спецификация прецедентов](docs/01-requirements/use-case-specifications.md)<br>[Domain Model](docs/01-requirements/domain-model.md)<br>[Трассировка требований](docs/01-requirements/requirements-tracing.md) |
 | [02-architecture](docs/02-architecture) | [C4 Model](docs/02-architecture/c4-model.md)<br>[ADR](docs/02-architecture/adr.md)<br>[Спецификация интерфейсов](docs/02-architecture/interfaces.md) |
 | [03-database](docs/03-database) | [ER-диаграмма](docs/03-database/er-diagram.md)<br>[DDL-скрипты (Flyway)](docs/03-database/ddl.sql) |
-| [04-ml-pipeline](docs/04-ml-pipeline) | [Описание ML-пайплайна](docs/04-ml-pipeline/pipeline.md)<br>[Выбор признаков](docs/04-ml-pipeline/features.md)<br>[Метрики модели](docs/04-ml-pipeline/metrics.md) |
+| [04-pipeline](docs/04-pipeline) | [Описание ML-пайплайна](docs/04-pipeline/pipeline.md)<br>[Выбор признаков](docs/04-pipeline/features.md)<br>[Метрики модели](docs/04-pipeline/metrics.md) |
 | [05-implementation](docs/05-implementation) | [Структура проекта](docs/05-implementation/code-structure.md)<br>[Применение паттернов](docs/05-implementation/design-patterns.md)<br>[Принципы SOLID](docs/05-implementation/solid.md) |
 | [06-testing](docs/06-testing) | [Тест-планы](docs/06-testing/test-plan.md)<br>[Результаты тестирования](docs/06-testing/test-results.md) |
-| [07-ui](docs/07-ui) | [Вайрфреймы](docs/07-ui/wireframes.md)<br>[Скриншоты](docs/07-ui/screenshots.md) |
+| [07-screenshots](docs/07-screenshots) | [Вайрфреймы](docs/07-screenshots/wireframes.md)<br>[Скриншоты](docs/07-screenshots/screenshots.md) |
 | [08-api](docs/08-api) | [Эндпоинты](docs/08-api/api-test.md)<br>[Спецификация OpenAPI](docs/08-api/openapi.yaml)<br>[Postman коллекция](docs/08-api/postman-collection.json) |
 | [09-deployment](docs/09-deployment) | [Руководство по развертыванию и администрированию](docs/09-deployment/README.md) |
 | [10-guides](docs/10-guides) | [Техническое задание](docs/10-guides/technical-specification.md)<br>[Руководство пользователя](docs/10-guides/user-guide.md) |
@@ -165,7 +165,7 @@ docker-compose up -d --build
 
 | Метрика | Значение |
 |---|---|
-| Всего коммитов | 14 |
+| Всего коммитов | 15 |
 | Период разработки | 01.09.2026 – 30.12.2026 |
 | Покрытие тестами (JaCoCo) | 81% |
 | Покрытие тестами (Jest) | ~41% |
